@@ -6,6 +6,9 @@ public class StudentManagementApp extends JFrame {
     JLabel titleLabel;
     JLabel idLabel, nameLabel, deptLabel, cgpaLabel;
     JTextField idField, nameField, deptField, cgpaField;
+    JButton addButton, clearButton, showAllButton;
+    JLabel statusLabel;
+    JTextArea displayArea;
 
     StudentManagementApp() {
         setTitle("Student Management System");
@@ -18,12 +21,12 @@ public class StudentManagementApp extends JFrame {
 
         Font titleFont = new Font("Arial", Font.BOLD, 22);
         Font labelFont = new Font("Arial", Font.BOLD, 14);
+        Font buttonFont = new Font("Arial", Font.BOLD, 14);
 
         titleLabel = new JLabel("Student Management System");
         titleLabel.setFont(titleFont);
         titleLabel.setBounds(190, 15, 350, 35);
         add(titleLabel);
-
 
         idLabel = new JLabel("Student ID:");
         idLabel.setFont(labelFont);
@@ -34,7 +37,6 @@ public class StudentManagementApp extends JFrame {
         idField.setBounds(150, 75, 180, 30);
         add(idField);
 
-
         nameLabel = new JLabel("Full Name:");
         nameLabel.setFont(labelFont);
         nameLabel.setBounds(40, 120, 110, 30);
@@ -43,7 +45,6 @@ public class StudentManagementApp extends JFrame {
         nameField = new JTextField();
         nameField.setBounds(150, 120, 180, 30);
         add(nameField);
-
 
         deptLabel = new JLabel("Department:");
         deptLabel.setFont(labelFont);
@@ -54,7 +55,6 @@ public class StudentManagementApp extends JFrame {
         deptField.setBounds(150, 165, 180, 30);
         add(deptField);
 
-
         cgpaLabel = new JLabel("CGPA:");
         cgpaLabel.setFont(labelFont);
         cgpaLabel.setBounds(40, 210, 110, 30);
@@ -63,6 +63,44 @@ public class StudentManagementApp extends JFrame {
         cgpaField = new JTextField();
         cgpaField.setBounds(150, 210, 180, 30);
         add(cgpaField);
+
+       
+        addButton = new JButton("Add Student");
+        addButton.setFont(buttonFont);
+        addButton.setBackground(Color.GRAY);
+        addButton.setForeground(Color.WHITE);
+        addButton.setBounds(40, 265, 135, 40);
+        add(addButton);
+
+        clearButton = new JButton("Clear");
+        clearButton.setFont(buttonFont);
+        clearButton.setBounds(195, 265, 135, 40);
+        add(clearButton);
+
+        showAllButton = new JButton("Clear List");
+        showAllButton.setFont(buttonFont);
+        showAllButton.setBounds(40, 320, 290, 35);
+        add(showAllButton);
+
+
+        statusLabel = new JLabel("");
+        statusLabel.setFont(new Font("Arial", Font.BOLD, 14));
+        statusLabel.setForeground(Color.BLUE);
+        statusLabel.setBounds(40, 370, 300, 30);
+        add(statusLabel);
+
+
+        JLabel listTitle = new JLabel("Saved Students:");
+        listTitle.setFont(labelFont);
+        listTitle.setBounds(370, 50, 200, 25);
+        add(listTitle);
+
+        displayArea = new JTextArea();
+        displayArea.setFont(new Font("Arial", Font.PLAIN, 14));
+        displayArea.setEditable(false);
+        displayArea.setBackground(new Color(245, 245, 245));
+        displayArea.setBounds(370, 75, 280, 350);
+        add(displayArea);
 
         setVisible(true);
     }

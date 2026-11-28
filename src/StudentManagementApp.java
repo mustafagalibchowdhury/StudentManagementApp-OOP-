@@ -1,7 +1,9 @@
+
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.*;
 
-public class StudentManagementApp extends JFrame {
+ class StudentManagementApp extends JFrame {
 
     JLabel titleLabel;
     JLabel idLabel, nameLabel, deptLabel, cgpaLabel;
@@ -9,6 +11,8 @@ public class StudentManagementApp extends JFrame {
     JButton addButton, clearButton, showAllButton;
     JLabel statusLabel;
     JTextArea displayArea;
+
+    String studentRecords = "";
 
     StudentManagementApp() {
         setTitle("Student Management System");
@@ -64,7 +68,7 @@ public class StudentManagementApp extends JFrame {
         cgpaField.setBounds(150, 210, 180, 30);
         add(cgpaField);
 
-       
+
         addButton = new JButton("Add Student");
         addButton.setFont(buttonFont);
         addButton.setBackground(Color.GRAY);
@@ -78,7 +82,6 @@ public class StudentManagementApp extends JFrame {
         add(clearButton);
 
         showAllButton = new JButton("Clear List");
-        showAllButton.setFont(buttonFont);
         showAllButton.setBounds(40, 320, 290, 35);
         add(showAllButton);
 
@@ -101,6 +104,34 @@ public class StudentManagementApp extends JFrame {
         displayArea.setBackground(new Color(245, 245, 245));
         displayArea.setBounds(370, 75, 280, 350);
         add(displayArea);
+
+
+        addButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
+                String id = idField.getText();
+                String name = nameField.getText();
+                String dept = deptField.getText();
+                String cgpa = cgpaField.getText();
+
+                if (id.isEmpty() || name.isEmpty() || dept.isEmpty() || cgpa.isEmpty()) {
+                    statusLabel.setForeground(Color.RED);
+                    statusLabel.setText("Please fill all fields!");
+                } else {
+                    studentRecords += "ID: " + id + " | " + name + " (" + dept + ") - CGPA: " + cgpa + "\n";
+                    displayArea.setText(studentRecords);
+
+                    statusLabel.setForeground(new Color(0, 128, 0));
+                    statusLabel.setText("Student Added Successfully!");
+
+                    idField.setText("");
+                    nameField.setText("");
+                    deptField.setText("");
+                    cgpaField.setText("");
+                }
+            }
+        });
 
         setVisible(true);
     }

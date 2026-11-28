@@ -3,7 +3,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 
- class StudentManagementApp extends JFrame {
+public class StudentManagementApp extends JFrame {
 
     JLabel titleLabel;
     JLabel idLabel, nameLabel, deptLabel, cgpaLabel;
@@ -68,7 +68,7 @@ import java.awt.event.*;
         cgpaField.setBounds(150, 210, 180, 30);
         add(cgpaField);
 
-
+        // Buttons
         addButton = new JButton("Add Student");
         addButton.setFont(buttonFont);
         addButton.setBackground(Color.GRAY);
@@ -85,14 +85,14 @@ import java.awt.event.*;
         showAllButton.setBounds(40, 320, 290, 35);
         add(showAllButton);
 
-
+        // Status Label
         statusLabel = new JLabel("");
         statusLabel.setFont(new Font("Arial", Font.BOLD, 14));
         statusLabel.setForeground(Color.BLUE);
         statusLabel.setBounds(40, 370, 300, 30);
         add(statusLabel);
 
-
+        // Display Area
         JLabel listTitle = new JLabel("Saved Students:");
         listTitle.setFont(labelFont);
         listTitle.setBounds(370, 50, 200, 25);
@@ -105,7 +105,7 @@ import java.awt.event.*;
         displayArea.setBounds(370, 75, 280, 350);
         add(displayArea);
 
-
+        // Add Button ActionListener
         addButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -130,6 +130,29 @@ import java.awt.event.*;
                     deptField.setText("");
                     cgpaField.setText("");
                 }
+            }
+        });
+
+        // Clear Fields Button ActionListener
+        clearButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                idField.setText("");
+                nameField.setText("");
+                deptField.setText("");
+                cgpaField.setText("");
+                statusLabel.setText("");
+            }
+        });
+
+        // Clear All Records Button ActionListener
+        showAllButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                studentRecords = "";
+                displayArea.setText("");
+                statusLabel.setForeground(Color.BLUE);
+                statusLabel.setText("All records cleared!");
             }
         });
 

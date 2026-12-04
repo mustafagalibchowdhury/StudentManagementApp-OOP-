@@ -1,16 +1,20 @@
 # Student Management System
 
-A lightweight desktop GUI application built with **Java Swing** and **AWT** for adding, viewing, and managing basic student academic records in real time.
+A lightweight desktop GUI application built with **Java Swing** and **AWT** featuring a modern dark card interface for adding, viewing, and managing student academic records in real time.
 
 ## Features
 
-- **Add Student Records:** Input Student ID, Full Name, Department, and CGPA with empty-field validation.
-- **Live Display Panel:** Instantly displays all added student records in a scrollable read-only view.
+- **Add Student Records:** Input Student ID, Full Name, Department, and CGPA with empty-field and numeric validation.
+- **CGPA Range Validation:** Ensures entered CGPA values are valid numbers between `0.0` and `4.0` using exception handling.
+- **Live Display & Summary Panel:**
+  - Instantly displays all added student records in a dark-themed read-only panel.
+  - Dynamically calculates and updates **Total Students** and **Average CGPA**.
 - **Form & List Controls:**
-  - **Add Student** — Validates inputs and appends the record to the list.
+  - **Add Student** — Validates inputs, appends the record, and updates the live summary.
   - **Clear** — Resets all input fields and status messages.
-  - **Clear List** — Wipes all stored records from the display area.
+  - **Clear List** — Wipes all stored records and resets student count and average CGPA.
 - **Real-Time Status Feedback:** Color-coded status notifications for validation errors, successful additions, and list resets.
+- **Dark Card UI:** Styled with custom dark panels (`JPanel`), compound borders, and themed action buttons.
 
 ## Tech Stack
 
@@ -23,5 +27,5 @@ A lightweight desktop GUI application built with **Java Swing** and **AWT** for 
 ```text
 StudentManagementApp-OOP-/
 ├── src/
-│   └── StudentManagementApp.java   # Main JFrame UI and event logic
+│   └── StudentManagementApp.java   # Main JFrame dark card UI and event logic
 └── README.md

@@ -5,10 +5,10 @@ import java.awt.event.*;
 class StudentManagementApp extends JFrame {
 
     JLabel titleLabel;
-    JLabel formCardTitle, listTitle;
+    JLabel formCardTitle, listTitle, searchLabel;
     JLabel idLabel, nameLabel, deptLabel, cgpaLabel;
-    JTextField idField, nameField, deptField, cgpaField;
-    JButton addButton, clearButton, showAllButton;
+    JTextField idField, nameField, deptField, cgpaField, searchField;
+    JButton addButton, clearButton, showAllButton, searchButton, showAllRecordsButton;
     JLabel statusLabel, summaryLabel;
     JTextArea displayArea;
     JPanel formCard, listCard;
@@ -18,7 +18,7 @@ class StudentManagementApp extends JFrame {
     double totalCgpa = 0.0;
 
     StudentManagementApp() {
-        
+        // Dark Theme Colors
         Color bgDark = new Color(24, 26, 36);
         Color cardDark = new Color(34, 37, 51);
         Color inputDark = new Color(46, 50, 68);
@@ -33,7 +33,7 @@ class StudentManagementApp extends JFrame {
         setTitle("Student Management System");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         getContentPane().setBackground(bgDark);
-        setSize(740, 560);
+        setSize(760, 560);
         setLocationRelativeTo(null);
         setLayout(null);
         setResizable(false);
@@ -44,18 +44,19 @@ class StudentManagementApp extends JFrame {
         Font inputFont = new Font("Arial", Font.PLAIN, 14);
         Font buttonFont = new Font("Arial", Font.BOLD, 14);
 
-
+        // Main Title
         titleLabel = new JLabel("Student Management System", SwingConstants.CENTER);
         titleLabel.setFont(titleFont);
         titleLabel.setForeground(textLight);
-        titleLabel.setBounds(120, 15, 500, 35);
+        titleLabel.setBounds(130, 15, 500, 35);
         add(titleLabel);
 
+        // Left Card Panel (Form + Buttons)
         formCard = new JPanel();
         formCard.setLayout(null);
         formCard.setBackground(cardDark);
         formCard.setBorder(BorderFactory.createLineBorder(borderColor, 1));
-        formCard.setBounds(30, 65, 330, 390);
+        formCard.setBounds(25, 65, 330, 415);
         add(formCard);
 
         formCardTitle = new JLabel("Student Details");
@@ -64,6 +65,7 @@ class StudentManagementApp extends JFrame {
         formCardTitle.setBounds(18, 12, 200, 25);
         formCard.add(formCardTitle);
 
+        // 1. Student ID
         idLabel = new JLabel("Student ID:");
         idLabel.setFont(labelFont);
         idLabel.setForeground(textMuted);
@@ -82,7 +84,7 @@ class StudentManagementApp extends JFrame {
         idField.setBounds(128, 52, 180, 30);
         formCard.add(idField);
 
-
+        // 2. Full Name
         nameLabel = new JLabel("Full Name:");
         nameLabel.setFont(labelFont);
         nameLabel.setForeground(textMuted);
@@ -101,7 +103,7 @@ class StudentManagementApp extends JFrame {
         nameField.setBounds(128, 97, 180, 30);
         formCard.add(nameField);
 
-
+        // 3. Department
         deptLabel = new JLabel("Department:");
         deptLabel.setFont(labelFont);
         deptLabel.setForeground(textMuted);
@@ -120,7 +122,7 @@ class StudentManagementApp extends JFrame {
         deptField.setBounds(128, 142, 180, 30);
         formCard.add(deptField);
 
-
+        // 4. CGPA
         cgpaLabel = new JLabel("CGPA:");
         cgpaLabel.setFont(labelFont);
         cgpaLabel.setForeground(textMuted);
@@ -139,14 +141,14 @@ class StudentManagementApp extends JFrame {
         cgpaField.setBounds(128, 187, 180, 30);
         formCard.add(cgpaField);
 
-
+        // Buttons inside Form Card
         addButton = new JButton("Add Student");
         addButton.setFont(buttonFont);
         addButton.setBackground(addBtnColor);
         addButton.setForeground(Color.WHITE);
         addButton.setFocusPainted(false);
         addButton.setBorder(BorderFactory.createLineBorder(new Color(56, 189, 248), 1));
-        addButton.setBounds(18, 240, 140, 38);
+        addButton.setBounds(18, 242, 140, 38);
         formCard.add(addButton);
 
         clearButton = new JButton("Clear");
@@ -155,7 +157,7 @@ class StudentManagementApp extends JFrame {
         clearButton.setForeground(Color.WHITE);
         clearButton.setFocusPainted(false);
         clearButton.setBorder(BorderFactory.createLineBorder(new Color(248, 113, 113), 1));
-        clearButton.setBounds(168, 240, 140, 38);
+        clearButton.setBounds(168, 242, 140, 38);
         formCard.add(clearButton);
 
         showAllButton = new JButton("Clear List");
@@ -164,21 +166,22 @@ class StudentManagementApp extends JFrame {
         showAllButton.setForeground(textLight);
         showAllButton.setFocusPainted(false);
         showAllButton.setBorder(BorderFactory.createLineBorder(borderColor, 1));
-        showAllButton.setBounds(18, 292, 290, 36);
+        showAllButton.setBounds(18, 295, 290, 36);
         formCard.add(showAllButton);
 
-
+        // Status Label inside Form Card
         statusLabel = new JLabel("");
         statusLabel.setFont(new Font("Arial", Font.BOLD, 13));
         statusLabel.setForeground(new Color(74, 222, 128));
-        statusLabel.setBounds(18, 342, 295, 30);
+        statusLabel.setBounds(18, 355, 295, 35);
         formCard.add(statusLabel);
 
+        // Right Card Panel (Search + Saved Students + Summary)
         listCard = new JPanel();
         listCard.setLayout(null);
         listCard.setBackground(cardDark);
         listCard.setBorder(BorderFactory.createLineBorder(borderColor, 1));
-        listCard.setBounds(380, 65, 325, 390);
+        listCard.setBounds(375, 65, 355, 415);
         add(listCard);
 
         listTitle = new JLabel("Saved Students:");
@@ -186,6 +189,43 @@ class StudentManagementApp extends JFrame {
         listTitle.setForeground(textLight);
         listTitle.setBounds(16, 12, 200, 25);
         listCard.add(listTitle);
+
+        // Search by ID Row
+        searchLabel = new JLabel("Search ID:");
+        searchLabel.setFont(new Font("Arial", Font.BOLD, 13));
+        searchLabel.setForeground(textMuted);
+        searchLabel.setBounds(16, 44, 72, 28);
+        listCard.add(searchLabel);
+
+        searchField = new JTextField();
+        searchField.setFont(inputFont);
+        searchField.setBackground(inputDark);
+        searchField.setForeground(textLight);
+        searchField.setCaretColor(textLight);
+        searchField.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(borderColor, 1),
+                BorderFactory.createEmptyBorder(2, 6, 2, 6)
+        ));
+        searchField.setBounds(90, 44, 100, 28);
+        listCard.add(searchField);
+
+        searchButton = new JButton("Search");
+        searchButton.setFont(new Font("Arial", Font.BOLD, 12));
+        searchButton.setBackground(addBtnColor);
+        searchButton.setForeground(Color.WHITE);
+        searchButton.setFocusPainted(false);
+        searchButton.setBorder(BorderFactory.createLineBorder(new Color(56, 189, 248), 1));
+        searchButton.setBounds(196, 44, 68, 28);
+        listCard.add(searchButton);
+
+        showAllRecordsButton = new JButton("Show All");
+        showAllRecordsButton.setFont(new Font("Arial", Font.BOLD, 12));
+        showAllRecordsButton.setBackground(listBtnColor);
+        showAllRecordsButton.setForeground(textLight);
+        showAllRecordsButton.setFocusPainted(false);
+        showAllRecordsButton.setBorder(BorderFactory.createLineBorder(borderColor, 1));
+        showAllRecordsButton.setBounds(269, 44, 70, 28);
+        listCard.add(showAllRecordsButton);
 
         displayArea = new JTextArea();
         displayArea.setFont(new Font("Arial", Font.PLAIN, 14));
@@ -196,16 +236,16 @@ class StudentManagementApp extends JFrame {
                 BorderFactory.createLineBorder(new Color(90, 175, 225), 1),
                 BorderFactory.createEmptyBorder(8, 10, 8, 10)
         ));
-        displayArea.setBounds(16, 44, 293, 295);
+        displayArea.setBounds(16, 80, 323, 285);
         listCard.add(displayArea);
 
         summaryLabel = new JLabel("Total Students: 0 | Average CGPA: 0.00");
         summaryLabel.setFont(new Font("Arial", Font.BOLD, 13));
         summaryLabel.setForeground(textMuted);
-        summaryLabel.setBounds(16, 350, 295, 25);
+        summaryLabel.setBounds(16, 375, 323, 25);
         listCard.add(summaryLabel);
 
-
+        // Add Button ActionListener
         addButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -251,7 +291,59 @@ class StudentManagementApp extends JFrame {
             }
         });
 
+        // Search by ID Button ActionListener
+        searchButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String queryId = searchField.getText().trim();
 
+                if (queryId.isEmpty()) {
+                    statusLabel.setForeground(new Color(248, 113, 113));
+                    statusLabel.setText("Enter a Student ID to search!");
+                    return;
+                }
+
+                if (studentRecords.isEmpty()) {
+                    statusLabel.setForeground(new Color(248, 113, 113));
+                    statusLabel.setText("No student records available!");
+                    return;
+                }
+
+                String[] lines = studentRecords.split("\n");
+                String matchedRecords = "";
+                int matchCount = 0;
+
+                for (String line : lines) {
+                    if (line.toLowerCase().contains("id: " + queryId.toLowerCase() + " |")) {
+                        matchedRecords += line + "\n";
+                        matchCount++;
+                    }
+                }
+
+                if (matchCount > 0) {
+                    displayArea.setText(matchedRecords);
+                    statusLabel.setForeground(new Color(74, 222, 128));
+                    statusLabel.setText("Found " + matchCount + " record for ID: " + queryId);
+                } else {
+                    displayArea.setText("");
+                    statusLabel.setForeground(new Color(248, 113, 113));
+                    statusLabel.setText("No student found with ID: " + queryId);
+                }
+            }
+        });
+
+        // Show All Saved Records Button ActionListener
+        showAllRecordsButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                searchField.setText("");
+                displayArea.setText(studentRecords);
+                statusLabel.setForeground(new Color(125, 211, 252));
+                statusLabel.setText("Showing all saved records.");
+            }
+        });
+
+        // Clear Fields Button ActionListener
         clearButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -263,13 +355,14 @@ class StudentManagementApp extends JFrame {
             }
         });
 
-
+        // Clear All Records Button ActionListener
         showAllButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 studentRecords = "";
                 studentCount = 0;
                 totalCgpa = 0.0;
+                searchField.setText("");
                 displayArea.setText("");
                 summaryLabel.setText("Total Students: 0 | Average CGPA: 0.00");
                 statusLabel.setForeground(new Color(125, 211, 252));

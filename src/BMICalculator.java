@@ -57,3 +57,4 @@ public class BMICalculator {
         frame.setVisible(true);
     }
 }
+

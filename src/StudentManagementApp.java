@@ -18,7 +18,7 @@ class StudentManagementApp extends JFrame {
     double totalCgpa = 0.0;
 
     StudentManagementApp() {
-        // Dark Theme Colors
+        
         Color bgDark = new Color(24, 26, 36);
         Color cardDark = new Color(34, 37, 51);
         Color inputDark = new Color(46, 50, 68);
@@ -44,14 +44,13 @@ class StudentManagementApp extends JFrame {
         Font inputFont = new Font("Arial", Font.PLAIN, 14);
         Font buttonFont = new Font("Arial", Font.BOLD, 14);
 
-        // Main Title
+
         titleLabel = new JLabel("Student Management System", SwingConstants.CENTER);
         titleLabel.setFont(titleFont);
         titleLabel.setForeground(textLight);
         titleLabel.setBounds(120, 15, 500, 35);
         add(titleLabel);
 
-        // Left Card Panel (Form + Buttons)
         formCard = new JPanel();
         formCard.setLayout(null);
         formCard.setBackground(cardDark);
@@ -65,7 +64,6 @@ class StudentManagementApp extends JFrame {
         formCardTitle.setBounds(18, 12, 200, 25);
         formCard.add(formCardTitle);
 
-        // 1. Student ID
         idLabel = new JLabel("Student ID:");
         idLabel.setFont(labelFont);
         idLabel.setForeground(textMuted);
@@ -84,7 +82,7 @@ class StudentManagementApp extends JFrame {
         idField.setBounds(128, 52, 180, 30);
         formCard.add(idField);
 
-        // 2. Full Name
+
         nameLabel = new JLabel("Full Name:");
         nameLabel.setFont(labelFont);
         nameLabel.setForeground(textMuted);
@@ -103,7 +101,7 @@ class StudentManagementApp extends JFrame {
         nameField.setBounds(128, 97, 180, 30);
         formCard.add(nameField);
 
-        // 3. Department
+
         deptLabel = new JLabel("Department:");
         deptLabel.setFont(labelFont);
         deptLabel.setForeground(textMuted);
@@ -122,7 +120,7 @@ class StudentManagementApp extends JFrame {
         deptField.setBounds(128, 142, 180, 30);
         formCard.add(deptField);
 
-        // 4. CGPA
+
         cgpaLabel = new JLabel("CGPA:");
         cgpaLabel.setFont(labelFont);
         cgpaLabel.setForeground(textMuted);
@@ -141,7 +139,7 @@ class StudentManagementApp extends JFrame {
         cgpaField.setBounds(128, 187, 180, 30);
         formCard.add(cgpaField);
 
-        // Buttons inside Form Card
+
         addButton = new JButton("Add Student");
         addButton.setFont(buttonFont);
         addButton.setBackground(addBtnColor);
@@ -169,14 +167,13 @@ class StudentManagementApp extends JFrame {
         showAllButton.setBounds(18, 292, 290, 36);
         formCard.add(showAllButton);
 
-        // Status Label inside Form Card
+
         statusLabel = new JLabel("");
         statusLabel.setFont(new Font("Arial", Font.BOLD, 13));
         statusLabel.setForeground(new Color(74, 222, 128));
         statusLabel.setBounds(18, 342, 295, 30);
         formCard.add(statusLabel);
 
-        // Right Card Panel (Saved Students + Summary)
         listCard = new JPanel();
         listCard.setLayout(null);
         listCard.setBackground(cardDark);
@@ -208,7 +205,7 @@ class StudentManagementApp extends JFrame {
         summaryLabel.setBounds(16, 350, 295, 25);
         listCard.add(summaryLabel);
 
-        // Add Button ActionListener
+
         addButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -254,7 +251,7 @@ class StudentManagementApp extends JFrame {
             }
         });
 
-        // Clear Fields Button ActionListener
+
         clearButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -266,7 +263,7 @@ class StudentManagementApp extends JFrame {
             }
         });
 
-        // Clear All Records Button ActionListener
+
         showAllButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {

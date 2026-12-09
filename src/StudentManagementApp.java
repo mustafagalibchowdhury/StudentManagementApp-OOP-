@@ -2,7 +2,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 
-class StudentManagementApp extends JFrame {
+class StudentManagementApp extends JFrame  {
 
     JLabel titleLabel;
     JLabel formCardTitle, listTitle, searchLabel;
@@ -17,7 +17,7 @@ class StudentManagementApp extends JFrame {
     int studentCount = 0;
     double totalCgpa = 0.0;
 
-    StudentManagementApp() {
+    StudentManagementApp()  {
 
         Color bgDark = new Color(24, 26, 36);
         Color cardDark = new Color(34, 37, 51);
@@ -26,7 +26,7 @@ class StudentManagementApp extends JFrame {
         Color textLight = new Color(240, 242, 248);
         Color textMuted = new Color(180, 186, 205);
 
-        Color addBtnColor = new Color(16, 130, 175);
+        Color addBtnColor =  new Color(16, 130, 175);
         Color clearBtnColor = new Color(185, 72, 72);
         Color listBtnColor = new Color(55, 60, 82);
 
@@ -259,6 +259,7 @@ class StudentManagementApp extends JFrame {
                     return;
                 }
 
+
                 try {
                     double cgpa = Double.parseDouble(cgpaText);
                     if (cgpa < 0.0 || cgpa > 4.0) {
@@ -267,9 +268,11 @@ class StudentManagementApp extends JFrame {
                         return;
                     }
 
+
                     studentCount++;
                     totalCgpa += cgpa;
                     double avgCgpa = totalCgpa / studentCount;
+
 
                     studentRecords += "ID: " + id + " | " + name + " (" + dept + ") - CGPA: " + cgpa + "\n";
                     displayArea.setText(studentRecords);
@@ -277,6 +280,7 @@ class StudentManagementApp extends JFrame {
 
                     statusLabel.setForeground(new Color(74, 222, 128));
                     statusLabel.setText("Student Added Successfully!");
+
 
                     idField.setText("");
                     nameField.setText("");
@@ -290,6 +294,7 @@ class StudentManagementApp extends JFrame {
         });
 
 
+
         searchButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -301,11 +306,13 @@ class StudentManagementApp extends JFrame {
                     return;
                 }
 
+
                 if (studentRecords.isEmpty()) {
                     statusLabel.setForeground(new Color(248, 113, 113));
                     statusLabel.setText("No student records available!");
                     return;
                 }
+
 
                 String[] lines = studentRecords.split("\n");
                 String matchedRecords = "";

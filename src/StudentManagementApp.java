@@ -279,7 +279,7 @@ class StudentManagementApp extends JFrame  {
                     summaryLabel.setText(String.format("Total Students: %d | Average CGPA: %.2f", studentCount, avgCgpa));
 
                     statusLabel.setForeground(new Color(74, 222, 128));
-                    statusLabel.setText("Student Added Successfully!");
+                    statusLabel.setText("Student Added Successfully");
 
 
                     idField.setText("");
@@ -360,7 +360,7 @@ class StudentManagementApp extends JFrame  {
             }
         });
 
-   
+
         showAllButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
